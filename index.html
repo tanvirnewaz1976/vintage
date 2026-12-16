@@ -161,7 +161,7 @@ select,input,textarea{font:inherit;font-size:16px;border:1px solid var(--line);b
   <div class="qual">
     <div><h3>একদম খাঁটি</h3><span class="small">চিনি, রং বা কেমিক্যাল ছাড়া</span></div>
     <div><h3>ঘরে বানানো</h3><span class="small">মায়ের হাতের রেসিপিতে, অল্প অল্প করে</span></div>
-    <div><h3>আগে পণ্য, পরে টাকা</h3><span class="small">হাতে পেয়ে ক্যাশ বা বিকাশে দিন</span></div>
+    <div><h3>আগে পণ্য, পরে টাকা</h3><span class="small">হাতে পেয়ে ক্যাশ বা বিকাশে দিন · বিকাশ 01817529143</span></div>
   </div>
 </div>
 </section>
@@ -215,7 +215,7 @@ select,input,textarea{font:inherit;font-size:16px;border:1px solid var(--line);b
 </section>
 
 <!-- ORDER -->
-<section class="view" id="v-order">
+<section class="view" id="v-order"><style>.bkash{display:flex;gap:12px;align-items:center;background:#fde6f1;color:#3a0d22;border:1px solid #e2136e;border-radius:12px;padding:12px;margin-top:12px}.bkash .small{color:#6b2a48}.bk{background:#e2136e;color:#fff;font-weight:700;border-radius:8px;padding:6px 10px;flex:none}</style>
   <style>
   .ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}@media(max-width:800px){.ogrid{grid-template-columns:minmax(0,1fr)}}
   .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -230,13 +230,13 @@ select,input,textarea{font:inherit;font-size:16px;border:1px solid var(--line);b
   <div class="wrap sec">
     <h2>অর্ডার করুন</h2>
     <div class="ogrid">
-      <div class="box"><h3>আপনার কার্ট</h3><div id="lines"></div><div class="tot"><span>মোট</span><span id="total">৳০</span></div><p class="small">ডেলিভারি চার্জ কল করে জানানো হবে।</p><p class="small">চাইলে ঢাকা বা খুলনার দোকান থেকে নিজে এসেও নিতে পারেন।</p></div>
+      <div class="box"><h3>আপনার কার্ট</h3><div id="lines"></div><div class="tot"><span>মোট</span><span id="total">৳০</span></div><p class="small">ডেলিভারি চার্জ কল করে জানানো হবে।</p><p class="small"><b>পেমেন্ট:</b> ক্যাশ অন ডেলিভারি, অথবা বিকাশ 01817529143</p><p class="small">চাইলে ঢাকা বা খুলনার দোকান থেকে নিজে এসেও নিতে পারেন।</p></div>
       <form class="box" id="form" novalidate>
         <label for="nm">নাম</label><input id="nm" required>
         <label for="ph">মোবাইল নম্বর</label><input id="ph" inputmode="tel" required>
         <label for="ds">জেলা</label><input id="ds" required>
         <label for="ad">পূর্ণ ঠিকানা</label><textarea id="ad" rows="2" required></textarea>
-        <label>টাকা দেবেন</label><div class="pay"><label><input type="radio" name="pm" value="ক্যাশ" checked> ক্যাশ</label><label><input type="radio" name="pm" value="বিকাশ"> বিকাশ</label></div>
+        <label>টাকা দেবেন</label><div class="pay"><label><input type="radio" name="pm" value="ক্যাশ" checked> ক্যাশ</label><label><input type="radio" name="pm" value="বিকাশ"> বিকাশ</label></div><div class="bkash"><span class="bk">bKash</span><div><b>বিকাশ (Send Money): 01817529143</b><br><span class="small">পণ্য হাতে পাওয়ার পর টাকা পাঠান। রেফারেন্সে আপনার মোবাইল নম্বর লিখুন।</span></div></div>
         <label for="nt">নোট (ঐচ্ছিক)</label><input id="nt">
         <button class="pri" style="width:100%;margin-top:16px">অর্ডার তৈরি করুন</button>
         <p id="msg" aria-live="polite"></p>
@@ -279,7 +279,7 @@ const P=DATA[0].items.map(x=>({id:x.id,cat:x.category,name:x.name,en:x.name_en||
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('gal').innerHTML=DATA[1].items.map(g=>`<figure><button class="gi" data-img="${esc(g.image)}" aria-label="${esc(g.caption)} বড় করে দেখুন"><img src="${esc(g.image)}" alt="${esc(g.caption)}" loading="lazy"></button><figcaption>${esc(g.caption)}</figcaption></figure>`).join('');
 const shopArt='<svg viewBox="0 0 200 120" aria-hidden="true"><path d="M30 110V55h140v55" fill="#fff3" stroke="#fff" stroke-width="3"/><path d="M20 55l15-25h130l15 25z" fill="#f4b400"/><path d="M20 55q20 14 40 0q20 14 40 0q20 14 40 0q20 14 40 0" fill="#fff"/><rect x="85" y="75" width="30" height="35" fill="#fff"/></svg>';
-document.getElementById('shoplist').innerHTML=DATA[2].items.map((h,i)=>`<article class="shop"><div class="sph" style="background:${i%2?'#2f7d32':'#5a2e0e'}">${shopArt}<span>দোকানের ছবি শীঘ্রই</span>${h.photo?`<img src="${esc(h.photo)}" alt="Vintage ${esc(h.city)}">`:''}</div><div class="sbd"><span class="small">${esc(h.city_en)}</span><h3>Vintage — ${esc(h.city)}</h3><p><b>ঠিকানা:</b> ${h.address?esc(h.address):'<span class="blank">শীঘ্রই যোগ হবে</span>'}</p><p><b>ফোন:</b> ${esc(h.phone)}</p><p><b>খোলা থাকে:</b> ${h.hours?esc(h.hours):'<span class="blank">শীঘ্রই যোগ হবে</span>'}</p><p><b>ফেসবুক:</b> <a href="https://www.facebook.com/vintagebd.official" target="_blank" rel="noopener">মেসেজ করুন</a></p></div></article>`).join('');
+document.getElementById('shoplist').innerHTML=DATA[2].items.map((h,i)=>`<article class="shop"><div class="sph" style="background:${i%2?'#2f7d32':'#5a2e0e'}">${shopArt}<span>দোকানের ছবি শীঘ্রই</span>${h.photo?`<img src="${esc(h.photo)}" alt="Vintage ${esc(h.city)}">`:''}</div><div class="sbd"><span class="small">${esc(h.city_en)}</span><h3>Vintage — ${esc(h.city)}</h3><p><b>ঠিকানা:</b> ${h.address?esc(h.address):'<span class="blank">শীঘ্রই যোগ হবে</span>'}</p><p><b>ফোন:</b> ${esc(h.phone)}</p><p><b>বিকাশ:</b> 01817529143</p><p><b>খোলা থাকে:</b> ${h.hours?esc(h.hours):'<span class="blank">শীঘ্রই যোগ হবে</span>'}</p><p><b>ফেসবুক:</b> <a href="https://www.facebook.com/vintagebd.official" target="_blank" rel="noopener">মেসেজ করুন</a></p></div></article>`).join('');
 document.getElementById('footshops').innerHTML=DATA[2].items.map(h=>esc(h.address||h.city)).join('<br>');
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const tk=n=>'৳'+bn(n.toLocaleString('en-IN'));
@@ -334,7 +334,7 @@ document.getElementById('form').addEventListener('submit',e=>{
  if(!ks.length){m.className='err';m.textContent='কার্টে অন্তত একটি পণ্য যোগ করুন।';return}
  if(!v('nm')||!v('ph')||!v('ds')||!v('ad')){m.className='err';m.textContent='নাম, মোবাইল, জেলা ও ঠিকানা দিন।';return}
  const sum=render();
- const t=['Vintage — নতুন অর্ডার',...ks.map(k=>{const[id,oi]=k.split('|'),p=P.find(x=>x.id===id),o=p.opts[oi];return `• ${p.name} (${o[0]}) × ${cart[k]} = ${o[1]*cart[k]} টাকা`}),`মোট: ${sum} টাকা`,'',`নাম: ${v('nm')}`,`মোবাইল: ${v('ph')}`,`জেলা: ${v('ds')}`,`ঠিকানা: ${v('ad')}`,`পেমেন্ট: ${document.querySelector('[name=pm]:checked').value}`,v('nt')?`নোট: ${v('nt')}`:''].filter(Boolean).join('\n');
+ const t=['Vintage — নতুন অর্ডার',...ks.map(k=>{const[id,oi]=k.split('|'),p=P.find(x=>x.id===id),o=p.opts[oi];return `• ${p.name} (${o[0]}) × ${cart[k]} = ${o[1]*cart[k]} টাকা`}),`মোট: ${sum} টাকা`,'',`নাম: ${v('nm')}`,`মোবাইল: ${v('ph')}`,`জেলা: ${v('ds')}`,`ঠিকানা: ${v('ad')}`,`পেমেন্ট: ${document.querySelector('[name=pm]:checked').value}${document.querySelector('[name=pm]:checked').value==='বিকাশ'?' (01817529143)':''}`,v('nt')?`নোট: ${v('nt')}`:''].filter(Boolean).join('\n');
  m.className='';m.innerHTML='';const a=document.createElement('a');a.className='wa';a.target='_blank';a.rel='noopener';a.href='https://wa.me/8801817529143?text='+encodeURIComponent(t);a.textContent='WhatsApp-এ অর্ডার পাঠান →';m.appendChild(a);
 });
 
