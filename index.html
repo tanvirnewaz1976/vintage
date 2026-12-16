@@ -20,6 +20,11 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 button,input,select,textarea{font:inherit;font-size:16px}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.mnav{display:none;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.mnav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--bg)}
+.obar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--gur);border-top:1px solid var(--sun)}
+.obar .btn{flex:1}
+@media(max-width:600px){#rows .row{grid-template-columns:1fr}#rows .qty{justify-content:flex-start}#rows .qty label{flex:1;white-space:nowrap}#rows .qty input{width:100%}.mnav{display:flex}.obar{display:flex}body{padding-bottom:76px}}
 </style>
 </head>
 <body>
@@ -44,6 +49,11 @@ nav a.l:hover{color:var(--gold)}
   <a class="l" href="#order"><span class="bn">অর্ডার</span><span class="en">Order</span></a>
   <a class="l" href="#delivery"><span class="bn">ডেলিভারি</span><span class="en">Delivery</span></a>
   <button id="lang" type="button">English</button>
+</div><div class="mnav">
+  <a href="#products"><span class="bn">পণ্য</span><span class="en">Products</span></a>
+  <a href="#make"><span class="bn">যেভাবে তৈরি</span><span class="en">How it's made</span></a>
+  <a href="#order"><span class="bn">অর্ডার</span><span class="en">Order</span></a>
+  <a href="#delivery"><span class="bn">ডেলিভারি</span><span class="en">Delivery</span></a>
 </div></nav>
 
 <style>
@@ -121,7 +131,7 @@ section h2{font-size:clamp(30px,4vw,42px);margin-bottom:10px}
 </style>
 <section id="products"><div class="wrap">
   <h2><span class="bn">আমাদের পণ্য</span><span class="en">Our products</span></h2>
-  <p class="lead"><span class="bn">গুড় আর বড়ি যত খুশি ওজনে নিতে পারবেন। আচার পাওয়া যায় ২৫০ ও ৫০০ গ্রামের বোতলে।</span><span class="en">Jaggery and bori come in any weight you want. Pickles come in 250 g and 500 g jars.</span></p>
+  <p class="lead"><span class="bn">গুড় আর বড়ি যত খুশি ওজনে নিতে পারবেন। আচার পাওয়া যায় 250 ও 500 গ্রামের বোতলে।</span><span class="en">Jaggery and bori come in any weight you want. Pickles come in 250 g and 500 g jars.</span></p>
   <div class="grid" id="grid"></div>
   
 </div></section>
@@ -262,6 +272,8 @@ footer .logo{font-size:26px}
   <span>© <span id="yr"></span> Vintage</span>
 </div></footer>
 
+<div class="obar"><a class="btn" href="#order"><span class="bn">এখনই অর্ডার করুন</span><span class="en">Order now</span></a></div>
+
 <script>
 {
 // ---- Edit these: prices in taka (leave null until set), and your payment/contact number ----
@@ -291,14 +303,14 @@ function priceText(p){
 function render(){
   $('#grid').innerHTML=P.map(p=>{const t=priceText(p);return `<article class="card">
     <div class="ph"><img src="${p.img}" alt="${p.en}" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.f))" data-f='${draw(p.c)}'></div>
-    <div class="b"><span class="tag">${p.kind==='kg'?(isBn()?'যেকোনো ওজনে':'Any weight'):(isBn()?'২৫০ / ৫০০ গ্রাম':'250 / 500 g')}</span>
+    <div class="b"><span class="tag">${p.kind==='kg'?(isBn()?'যেকোনো ওজনে':'Any weight'):(isBn()?'250 / 500 গ্রাম':'250 / 500 g')}</span>
     <h3>${isBn()?p.bn:p.en}</h3><p>${isBn()?p.dbn:p.den}</p><div class="price">${isBn()?t.bn:t.en}</div></div></article>`}).join('');
 
   const keep={};document.querySelectorAll('#rows input').forEach(i=>keep[i.id]=i.value);
-  $('#rows').innerHTML=P.map(p=>`<div class="row"><div><div class="nm">${isBn()?p.bn:p.en}</div><div class="sub">${p.kind==='kg'?(isBn()?'কেজিতে লিখুন, যেমন ১.৫':'In kg, e.g. 1.5'):(isBn()?'কয়টা বোতল':'Number of jars')}</div></div>
+  $('#rows').innerHTML=P.map(p=>`<div class="row"><div><div class="nm">${isBn()?p.bn:p.en}</div><div class="sub">${p.kind==='kg'?(isBn()?'কেজিতে লিখুন, যেমন 1.5':'In kg, e.g. 1.5'):(isBn()?'কয়টা বোতল':'Number of jars')}</div></div>
     <div class="qty">${p.kind==='kg'
       ?`<label><input id="q-${p.id}" type="number" min="0" step="0.25" inputmode="decimal" placeholder="0"> ${isBn()?'কেজি':'kg'}</label>`
-      :`<label>${isBn()?'২৫০ গ্রাম':'250 g'} <input id="q-${p.id}-250" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label><label>${isBn()?'৫০০ গ্রাম':'500 g'} <input id="q-${p.id}-500" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>`}</div></div>`).join('');
+      :`<label>${isBn()?'250 গ্রাম':'250 g'} <input id="q-${p.id}-250" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label><label>${isBn()?'500 গ্রাম':'500 g'} <input id="q-${p.id}-500" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>`}</div></div>`).join('');
   for(const k in keep){const i=document.getElementById(k);if(i)i.value=keep[k]}
 
   const pn=SHOP.payNumber||(isBn()?'নম্বর শিগগিরই যোগ হবে':'number to be added');
