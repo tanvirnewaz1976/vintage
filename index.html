@@ -23,7 +23,7 @@ button,input,select,textarea{font:inherit;font-size:16px}
 .mnav{display:none;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
 .mnav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--bg)}
 .obar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--gur);border-top:1px solid var(--sun)}
-.obar .btn{flex:1}
+.obar .btn{flex:none;padding:0 22px}
 @media(max-width:600px){#rows .row{grid-template-columns:1fr}#rows .qty{justify-content:flex-start}#rows .qty label{flex:1;white-space:nowrap}#rows .qty input{width:100%}.mnav{display:flex}.obar{display:flex}body{padding-bottom:76px}}
 </style>
 </head>
@@ -272,7 +272,7 @@ footer .logo{font-size:26px}
   <span>© <span id="yr"></span> Vintage</span>
 </div></footer>
 
-<div class="obar"><a class="btn" href="#order"><span class="bn">এখনই অর্ডার করুন</span><span class="en">Order now</span></a></div>
+<div class="obar"><a class="btn" href="#order"><span class="bn">অর্ডার করুন</span><span class="en">Order</span></a></div>
 
 <script>
 {
