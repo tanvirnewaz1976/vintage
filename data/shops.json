@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "city": "ঢাকা",
+      "city_en": "Dhaka outlet",
+      "address": "নারায়ণগঞ্জ, ঢাকা",
+      "phone": "01712983024",
+      "hours": "",
+      "photo": ""
+    },
+    {
+      "city": "খুলনা",
+      "city_en": "Khulna outlet",
+      "address": "পূর্ব বানিয়াখামার, খুলনা",
+      "phone": "01712983024",
+      "hours": "",
+      "photo": ""
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+backend:
+  name: github
+  repo: tanvirnewaz1976/vintage
+  branch: main
+  commit_messages:
+    update: "Admin: {{collection}} আপডেট"
+    uploadMedia: "Admin: ছবি যোগ {{path}}"
+    deleteMedia: "Admin: ছবি মুছে ফেলা {{path}}"
+
+site_url: https://vintage-bd.netlify.app
+display_url: https://vintage-bd.netlify.app
+logo_url: /admin/logo.svg
+locale: en
+
+media_folder: images/uploads
+public_folder: images/uploads
+
+collections:
+  - name: content
+    label: "Vintage ওয়েবসাইট"
+    editor:
+      preview: false
+    files:
+      - name: products
+        label: "পণ্য (Products)"
+        file: data/products.json
+        fields:
+          - label: "পণ্যের তালিকা"
+            name: items
+            widget: list
+            summary: "{{fields.name}} — {{fields.category}}"
+            add_to_top: true
+            fields:
+              - { label: "আইডি (ইংরেজিতে, ফাঁকা ছাড়া, যেমন mango)", name: id, widget: string }
+              - label: "ক্যাটাগরি"
+                name: category
+                widget: select
+                options:
+                  - { label: "খেজুরের গুড়", value: gur }
+                  - { label: "আচার", value: pickle }
+                  - { label: "কুমড়ো বড়ি", value: bori }
+                  - { label: "পোশাক", value: apparel }
+              - { label: "নাম (বাংলায়)", name: name, widget: string }
+              - { label: "নাম (ইংরেজিতে)", name: name_en, widget: string, required: false }
+              - { label: "ছোট বর্ণনা", name: description, widget: text, required: false }
+              - { label: "ছবি", name: image, widget: image, required: false, choose_url: false }
+              - { label: "ব্যাজ (যেমন বেস্ট সেলার, নতুন)", name: badge, widget: string, required: false }
+              - { label: "উপরের স্লাইডারে দেখাবে?", name: in_slider, widget: boolean, default: false }
+              - label: "পরিমাণ ও দাম"
+                name: options
+                widget: list
+                summary: "{{fields.label}} — ৳{{fields.price}}"
+                fields:
+                  - { label: "পরিমাণ / সাইজ (যেমন ৫০০ গ্রাম, M)", name: label, widget: string }
+                  - { label: "দাম (টাকা)", name: price, widget: number, value_type: int, min: 0 }
+
+      - name: gallery
+        label: "গ্যালারি (Gallery)"
+        file: data/gallery.json
+        fields:
+          - label: "গ্যালারির ছবি"
+            name: items
+            widget: list
+            summary: "{{fields.caption}}"
+            add_to_top: true
+            fields:
+              - { label: "ছবি", name: image, widget: image, choose_url: false }
+              - { label: "ছবির নিচের লেখা", name: caption, widget: string }
+
+      - name: shops
+        label: "দোকান (Shops)"
+        file: data/shops.json
+        fields:
+          - label: "দোকানের তালিকা"
+            name: items
+            widget: list
+            summary: "{{fields.city}} — {{fields.address}}"
+            fields:
+              - { label: "শহর (বাংলায়)", name: city, widget: string }
+              - { label: "শহর (ইংরেজিতে)", name: city_en, widget: string, required: false }
+              - { label: "ঠিকানা", name: address, widget: string, required: false }
+              - { label: "ফোন", name: phone, widget: string, required: false }
+              - { label: "খোলা থাকে (যেমন সকাল ১০টা–রাত ৯টা)", name: hours, widget: string, required: false }
+              - { label: "দোকানের ছবি", name: photo, widget: image, required: false, choose_url: false }

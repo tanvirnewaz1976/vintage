@@ -1,0 +1,172 @@
+{
+  "items": [
+    {
+      "id": "gur",
+      "category": "gur",
+      "name": "খেজুরের পাটালি গুড়",
+      "name_en": "Satkhira date palm patali gur",
+      "description": "gur",
+      "image": "images/patali-gur-close-up.jpg",
+      "badge": "মৌসুমি",
+      "in_slider": true,
+      "options": [
+        {
+          "label": "৫০০ গ্রাম",
+          "price": 525
+        },
+        {
+          "label": "১ কেজি",
+          "price": 1050
+        },
+        {
+          "label": "২ কেজি",
+          "price": 2100
+        }
+      ]
+    },
+    {
+      "id": "mango",
+      "category": "pickle",
+      "name": "আমের আচার",
+      "name_en": "Homemade mango pickle",
+      "description": "mango",
+      "image": "images/mango-achar-classic-blue.jpg",
+      "badge": "বেস্ট সেলার",
+      "in_slider": true,
+      "options": [
+        {
+          "label": "২৫০ গ্রাম",
+          "price": 325
+        },
+        {
+          "label": "৫০০ গ্রাম",
+          "price": 640
+        }
+      ]
+    },
+    {
+      "id": "olive",
+      "category": "pickle",
+      "name": "দেশি জলপাইয়ের আচার",
+      "name_en": "Homemade olive pickle",
+      "description": "olive",
+      "image": "images/deshi-jolpai-achar-classic-blue.jpg",
+      "badge": "",
+      "in_slider": true,
+      "options": [
+        {
+          "label": "২৫০ গ্রাম",
+          "price": 325
+        },
+        {
+          "label": "৫০০ গ্রাম",
+          "price": 640
+        }
+      ]
+    },
+    {
+      "id": "bori",
+      "category": "bori",
+      "name": "কুমড়ো বড়ি",
+      "name_en": "Sun-dried kumror bori",
+      "description": "bori",
+      "image": "images/01-kumror-bori-close-up.jpg",
+      "badge": "",
+      "in_slider": true,
+      "options": [
+        {
+          "label": "৫০০ গ্রাম",
+          "price": 625
+        },
+        {
+          "label": "১ কেজি",
+          "price": 1250
+        }
+      ]
+    },
+    {
+      "id": "panj",
+      "category": "apparel",
+      "name": "সুতি পাঞ্জাবি",
+      "name_en": "Cotton panjabi",
+      "description": "panj",
+      "image": "",
+      "badge": "নমুনা",
+      "in_slider": true,
+      "options": [
+        {
+          "label": "M",
+          "price": 1450
+        },
+        {
+          "label": "L",
+          "price": 1450
+        },
+        {
+          "label": "XL",
+          "price": 1550
+        }
+      ]
+    },
+    {
+      "id": "sari",
+      "category": "apparel",
+      "name": "তাঁতের শাড়ি",
+      "name_en": "Handloom saree",
+      "description": "sari",
+      "image": "",
+      "badge": "নমুনা",
+      "in_slider": false,
+      "options": [
+        {
+          "label": "ফ্রি সাইজ",
+          "price": 2200
+        }
+      ]
+    },
+    {
+      "id": "gam",
+      "category": "apparel",
+      "name": "চেক গামছা",
+      "name_en": "Check gamchha",
+      "description": "gam",
+      "image": "",
+      "badge": "নমুনা",
+      "in_slider": false,
+      "options": [
+        {
+          "label": "১টি",
+          "price": 250
+        },
+        {
+          "label": "৩টি",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "id": "kurti",
+      "category": "apparel",
+      "name": "ব্লক প্রিন্ট কুর্তি",
+      "name_en": "Block-print kurti",
+      "description": "kurti",
+      "image": "",
+      "badge": "নমুনা",
+      "in_slider": false,
+      "options": [
+        {
+          "label": "S",
+          "price": 1250
+        },
+        {
+          "label": "M",
+          "price": 1250
+        },
+        {
+          "label": "L",
+          "price": 1350
+        }
+      ]
+    }
+  ]
+}
